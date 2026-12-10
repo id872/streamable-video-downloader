@@ -33,7 +33,7 @@ def download_video_file_decorator(func_decorated):
 def video_url_getter_decorator(fun_decorated):
     def func_wrapper(*args, **kwargs):
         html_content = fun_decorated(*args, **kwargs)
-        patterns = ('/><meta property="og:video:url" content="', '"/><meta')
+        patterns = ('"contentUrl":"', '","duration":"')
         return (
             html_content.split(patterns[0])[1].split(patterns[1])[0].replace("&amp;", "&")
             if patterns[0] in html_content
